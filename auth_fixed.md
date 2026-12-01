@@ -2,6 +2,6 @@
 
 To log in to the system, use the following function:
 
-login(username, password)
+login(username="admin", password="password")
 
-This will log in the user and return True.
+This will log the user into the system and return a boolean value (`True`).
