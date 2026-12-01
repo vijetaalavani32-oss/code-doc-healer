@@ -3,7 +3,10 @@ name: Auto-Fix Documentation
 on:
   push:
     paths:
-      - '**.py' # Triggers whenever a Python file changes
+      - '**.py'
+
+permissions:
+  contents: write
 
 jobs:
   fix-docs:
@@ -21,8 +24,22 @@ jobs:
         run: |
           pip install google-genai chromadb python-dotenv
 
+      - name: Build Vector Database
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python rag_engine.py
+
       - name: Run AI Auto-Fixer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python auto_fixer.py
+          
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "Doc-Healer Bot"
+          git config --global user.email "bot@github.com"
+          git add *_fixed.md
+          git commit -m "🤖 Auto-fixed stale documentation" || echo "No changes to commit"
+          git push
