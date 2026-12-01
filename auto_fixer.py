@@ -52,7 +52,7 @@ Return ONLY the new documentation text. Do not include any extra conversation.
 
 print("Asking Gemini to rewrite the documentation...")
 
-max_retries = 3
+max_retries = 6
 for attempt in range(max_retries):
     try:
         response = client.models.generate_content(
@@ -72,6 +72,6 @@ for attempt in range(max_retries):
     except errors.ServerError:
         if attempt < max_retries - 1:
             print(f"Server busy. Retrying in 5 seconds (Attempt {attempt+1}/{max_retries})...")
-            time.sleep(5)
+            time.sleep(10)
         else:
             print("Google servers are too busy. Try again later.")
