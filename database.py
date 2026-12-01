@@ -2,4 +2,4 @@ def connect_to_db(connection_string):
     """
     Connects to the database.
     """
-    return "Connected"
+    return "Connected""# testing auto-fix" 
