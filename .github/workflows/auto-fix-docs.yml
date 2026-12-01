@@ -1,0 +1,28 @@
+name: Auto-Fix Documentation
+
+on:
+  push:
+    paths:
+      - '**.py' # Triggers whenever a Python file changes
+
+jobs:
+  fix-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install google-genai chromadb python-dotenv
+
+      - name: Run AI Auto-Fixer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python auto_fixer.py
