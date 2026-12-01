@@ -1,5 +1,4 @@
 .env
 chroma_db/
-auth_fixed.md
 database_fixed.md
 __pycache__/
